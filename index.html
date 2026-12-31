@@ -36,51 +36,25 @@
             background-color: #f1f5f9;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Custom scrollbar for desktop tables */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Smooth fade transitions */
-        .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Print styles for Out of Stock Prompt & History Slips */
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            #print-area, #print-area * {
-                visibility: visible;
-            }
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
             #print-area {
                 position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                padding: 24px;
-                background: white !important;
-                color: black !important;
-                box-shadow: none !important;
-                border: none !important;
+                left: 0; top: 0; width: 100%; padding: 24px;
+                background: white !important; color: black !important;
+                box-shadow: none !important; border: none !important;
             }
-            .no-print {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
         }
     </style>
 </head>
@@ -89,22 +63,20 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 sm:px-0"></div>
 
-    <!-- Top Navigation Bar (Desktop & Mobile Header) -->
+    <!-- Top Navigation Bar -->
     <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <!-- Brand Logo -->
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-inner">
                         <i data-lucide="wrench" class="w-5 h-5 text-white"></i>
                     </div>
                     <div>
                         <h1 class="font-bold text-lg leading-tight tracking-tight">SpareFlow</h1>
-                        <p class="text-[11px] text-slate-400 font-medium leading-none">O&M Spare Parts Manager</p>
+                        <p id="site-label" class="text-[11px] text-slate-400 font-medium leading-none">O&M Spare Parts Manager</p>
                     </div>
                 </div>
 
-                <!-- Desktop Navigation Tabs -->
                 <nav class="hidden md:flex items-center gap-1">
                     <button onclick="switchTab('request')" id="nav-desk-request" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
@@ -125,9 +97,8 @@
                     </button>
                 </nav>
 
-                <!-- Utility Actions -->
                 <div class="flex items-center gap-2">
-                    <button onclick="openResetModal()" title="Reset Demo Data" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-medium">
+                    <button id="reset-demo-btn" onclick="openResetModal()" title="Reset Demo Data" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-medium">
                         <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Reset Demo</span>
                     </button>
@@ -139,11 +110,8 @@
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10">
 
-        <!-- ========================================== -->
-        <!-- TAB 1: NEW REQUEST (FLOWCHART WIZARD)      -->
-        <!-- ========================================== -->
+        <!-- TAB 1: NEW REQUEST -->
         <section id="view-request" class="tab-view fade-in">
-            <!-- Step Progress Indicator -->
             <div class="mb-6 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
                 <div class="flex items-center justify-between max-w-2xl mx-auto">
                     <div class="flex flex-col items-center gap-1.5 flex-1">
@@ -163,7 +131,7 @@
                 </div>
             </div>
 
-            <!-- Wizard Step 1: START (Spare Req) & Availability Check -->
+            <!-- Wizard Step 1 -->
             <div id="wizard-step-1" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/50">
                     <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -174,7 +142,6 @@
                 </div>
 
                 <div class="p-5 sm:p-6 space-y-5">
-                    <!-- Search & Filter Controls -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2 relative">
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -187,15 +154,11 @@
                         </div>
                     </div>
 
-                    <!-- Selectable Inventory List -->
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Select Spare Part from Inventory</label>
-                        <div id="req-part-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="req-part-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1"></div>
                     </div>
 
-                    <!-- Selected Part & Quantity Bar -->
                     <div id="req-qty-section" class="hidden pt-4 border-t border-slate-100 fade-in">
                         <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
@@ -218,7 +181,7 @@
                 </div>
             </div>
 
-            <!-- Wizard Step 2A: NOT AVAILABLE (Print Prompt & End) -->
+            <!-- Wizard Step 2A: NOT AVAILABLE -->
             <div id="wizard-step-not-available" class="hidden bg-white rounded-2xl shadow-sm border-2 border-red-200 overflow-hidden fade-in">
                 <div class="bg-red-50 p-6 border-b border-red-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                     <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
@@ -232,7 +195,6 @@
                 </div>
 
                 <div class="p-6 space-y-6">
-                    <!-- Out of Stock Slip Preview -->
                     <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
                         <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                             <div>
@@ -242,42 +204,22 @@
                             <span id="oos-date" class="text-xs font-medium text-slate-500"></span>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm pt-1">
-                            <div>
-                                <p class="text-xs text-slate-500">Part Name</p>
-                                <p id="oos-part-name" class="font-semibold text-slate-900">-</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500">SKU / ID</p>
-                                <p id="oos-part-sku" class="font-semibold text-slate-900">-</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500">Available Qty</p>
-                                <p id="oos-avail-qty" class="font-bold text-red-600">-</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500">Requested Qty</p>
-                                <p id="oos-req-qty" class="font-bold text-slate-900">-</p>
-                            </div>
+                            <div><p class="text-xs text-slate-500">Part Name</p><p id="oos-part-name" class="font-semibold text-slate-900">-</p></div>
+                            <div><p class="text-xs text-slate-500">SKU / ID</p><p id="oos-part-sku" class="font-semibold text-slate-900">-</p></div>
+                            <div><p class="text-xs text-slate-500">Available Qty</p><p id="oos-avail-qty" class="font-bold text-red-600">-</p></div>
+                            <div><p class="text-xs text-slate-500">Requested Qty</p><p id="oos-req-qty" class="font-bold text-slate-900">-</p></div>
                         </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 justify-end">
-                        <button onclick="resetWizard()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">
-                            Back to Search
-                        </button>
-                        <button onclick="printOutOfStockSlip()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
-                            <i data-lucide="printer" class="w-4 h-4"></i>
-                            Print Prompt Slip
-                        </button>
-                        <button onclick="logNotAvailableAndEnd()" class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition-colors flex items-center justify-center gap-2">
-                            <i data-lucide="check" class="w-4 h-4"></i>
-                            Log & End Request
-                        </button>
+                        <button onclick="resetWizard()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">Back to Search</button>
+                        <button onclick="printOutOfStockSlip()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>Print Prompt Slip</button>
+                        <button onclick="logNotAvailableAndEnd()" class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition-colors flex items-center justify-center gap-2"><i data-lucide="check" class="w-4 h-4"></i>Log & End Request</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Wizard Step 2B/3: AVAILABLE -> ENGINEER APPROVAL FORM -->
+            <!-- Wizard Step 2B/3: ENGINEER APPROVAL FORM -->
             <div id="wizard-step-approval" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 overflow-hidden fade-in">
                 <div class="bg-emerald-50 p-5 sm:p-6 border-b border-emerald-100 flex items-center justify-between flex-wrap gap-3">
                     <div class="flex items-center gap-3">
@@ -293,39 +235,23 @@
                 </div>
 
                 <form id="approval-request-form" onsubmit="submitForApproval(event)" class="p-5 sm:p-6 space-y-5">
-                    <!-- Selected Summary -->
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-                        <div>
-                            <p class="text-[11px] font-semibold uppercase text-slate-500">Part Name</p>
-                            <p id="appr-part-name" class="font-bold text-slate-900 mt-0.5">-</p>
-                        </div>
-                        <div>
-                            <p class="text-[11px] font-semibold uppercase text-slate-500">SKU / Category</p>
-                            <p id="appr-part-sku" class="font-medium text-slate-700 mt-0.5">-</p>
-                        </div>
-                        <div>
-                            <p class="text-[11px] font-semibold uppercase text-slate-500">Current Stock</p>
-                            <p id="appr-avail-qty" class="font-bold text-emerald-600 mt-0.5">-</p>
-                        </div>
-                        <div>
-                            <p class="text-[11px] font-semibold uppercase text-slate-500">Requested Qty</p>
-                            <p id="appr-req-qty" class="font-bold text-slate-900 mt-0.5">-</p>
-                        </div>
+                        <div><p class="text-[11px] font-semibold uppercase text-slate-500">Part Name</p><p id="appr-part-name" class="font-bold text-slate-900 mt-0.5">-</p></div>
+                        <div><p class="text-[11px] font-semibold uppercase text-slate-500">SKU / Category</p><p id="appr-part-sku" class="font-medium text-slate-700 mt-0.5">-</p></div>
+                        <div><p class="text-[11px] font-semibold uppercase text-slate-500">Current Stock</p><p id="appr-avail-qty" class="font-bold text-emerald-600 mt-0.5">-</p></div>
+                        <div><p class="text-[11px] font-semibold uppercase text-slate-500">Requested Qty</p><p id="appr-req-qty" class="font-bold text-slate-900 mt-0.5">-</p></div>
                     </div>
 
-                    <!-- Requester Name -->
                     <div>
                         <label for="req-user-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Technician / Requester Name <span class="text-red-500">*</span></label>
                         <input type="text" id="req-user-name" required placeholder="e.g., Tariq / Site Technician" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none text-sm">
                     </div>
 
-                    <!-- Why replacement is required -->
                     <div>
                         <label for="req-reason" class="block text-sm font-semibold text-slate-700 mb-1.5">Why replacement is required? <span class="text-red-500">*</span></label>
                         <textarea id="req-reason" rows="3" required placeholder="Describe the failure, wear & tear, leakage, or calibration issue observed at site..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none text-sm"></textarea>
                     </div>
 
-                    <!-- Photo of the condition at site -->
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-1.5">Photo of the condition at site <span class="text-red-500">*</span></label>
                         <div class="flex flex-col sm:flex-row gap-4 items-start">
@@ -335,7 +261,6 @@
                                 <span class="text-[11px] text-slate-500 mt-0.5">or upload from gallery</span>
                                 <input type="file" id="req-photo" accept="image/*" capture="environment" onchange="previewSitePhoto(event)" class="hidden">
                             </label>
-                            <!-- Instant Image Preview -->
                             <div id="photo-preview-wrapper" class="hidden relative w-full sm:w-64 h-40 rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
                                 <img id="photo-preview-img" src="" alt="Site condition preview" class="w-full h-full object-cover">
                                 <button type="button" onclick="clearSitePhoto()" class="absolute top-2 right-2 p-1.5 rounded-full bg-slate-900/80 text-white hover:bg-red-600 transition-colors">
@@ -347,10 +272,8 @@
                     </div>
 
                     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row justify-end gap-3">
-                        <button type="button" onclick="resetWizard()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">
-                            Cancel
-                        </button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                        <button type="button" onclick="resetWizard()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">Cancel</button>
+                        <button type="submit" id="submit-approval-btn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
                             <i data-lucide="send" class="w-4 h-4"></i>
                             Submit for Engineer Approval
                         </button>
@@ -359,9 +282,7 @@
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 2: ENGINEER APPROVALS QUEUE            -->
-        <!-- ========================================== -->
+        <!-- TAB 2: ENGINEER APPROVALS -->
         <section id="view-approvals" class="tab-view hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
@@ -369,15 +290,10 @@
                     <p class="text-sm text-slate-500">Review site condition photos and replacement justifications. Approved requests automatically deduct inventory.</p>
                 </div>
             </div>
-
-            <div id="approvals-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Populated via JS -->
-            </div>
+            <div id="approvals-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 3: INVENTORY MANAGEMENT                -->
-        <!-- ========================================== -->
+        <!-- TAB 3: INVENTORY -->
         <section id="view-inventory" class="tab-view hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -390,7 +306,6 @@
                 </button>
             </div>
 
-            <!-- Inventory Search Bar -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3">
                     <div class="relative flex-1">
@@ -402,7 +317,6 @@
                     </select>
                 </div>
 
-                <!-- Responsive Table -->
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -416,17 +330,13 @@
                                 <th class="px-5 py-3.5 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="inventory-tbody" class="divide-y divide-slate-100 text-sm">
-                            <!-- Populated via JS -->
-                        </tbody>
+                        <tbody id="inventory-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 4: HISTORY & LOGS                      -->
-        <!-- ========================================== -->
+        <!-- TAB 4: HISTORY & LOGS -->
         <section id="view-history" class="tab-view hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -440,10 +350,7 @@
                     <option value="NOT_AVAILABLE">Not Available</option>
                 </select>
             </div>
-
-            <div id="history-list" class="space-y-3">
-                <!-- Populated via JS -->
-            </div>
+            <div id="history-list" class="space-y-3"></div>
         </section>
 
     </main>
@@ -451,35 +358,27 @@
     <!-- Bottom Mobile Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 flex items-center justify-around px-2 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
         <button onclick="switchTab('request')" id="nav-mob-request" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-xs font-medium">
-            <i data-lucide="plus-circle" class="w-5 h-5"></i>
-            <span>Request</span>
+            <i data-lucide="plus-circle" class="w-5 h-5"></i><span>Request</span>
         </button>
         <button onclick="switchTab('approvals')" id="nav-mob-approvals" class="mob-nav-btn relative flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-xs font-medium">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-            <span>Approvals</span>
+            <i data-lucide="shield-check" class="w-5 h-5"></i><span>Approvals</span>
             <span id="badge-mob-approvals" class="hidden absolute top-0.5 right-1.5 px-1.5 py-0.2 text-[10px] font-bold bg-amber-500 text-slate-950 rounded-full">0</span>
         </button>
         <button onclick="switchTab('inventory')" id="nav-mob-inventory" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-xs font-medium">
-            <i data-lucide="package" class="w-5 h-5"></i>
-            <span>Stock</span>
+            <i data-lucide="package" class="w-5 h-5"></i><span>Stock</span>
         </button>
         <button onclick="switchTab('history')" id="nav-mob-history" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-xs font-medium">
-            <i data-lucide="history" class="w-5 h-5"></i>
-            <span>Logs</span>
+            <i data-lucide="history" class="w-5 h-5"></i><span>Logs</span>
         </button>
     </nav>
 
-    <!-- Hidden Print Area (Populated dynamically before window.print()) -->
     <div id="print-area" class="hidden"></div>
 
-    <!-- Modal: Reject Request Comments -->
+    <!-- Modal: Reject Request -->
     <div id="reject-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden fade-in">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="x-circle" class="w-5 h-5 text-red-600"></i>
-                    Reject Request
-                </h3>
+                <h3 class="font-bold text-slate-900 flex items-center gap-2"><i data-lucide="x-circle" class="w-5 h-5 text-red-600"></i>Reject Request</h3>
                 <button onclick="closeRejectModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-5 space-y-4">
@@ -503,29 +402,14 @@
             </div>
             <form id="inv-form" onsubmit="saveInventoryPart(event)" class="p-5 space-y-4">
                 <input type="hidden" id="inv-edit-id">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Part Name *</label>
-                    <input type="text" id="inv-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm">
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Part Name *</label><input type="text" id="inv-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">SKU / Part ID *</label><input type="text" id="inv-sku" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Category *</label><input type="text" id="inv-cat" required placeholder="e.g., Seals" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">SKU / Part ID *</label>
-                        <input type="text" id="inv-sku" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Category *</label>
-                        <input type="text" id="inv-cat" required placeholder="e.g., Seals" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Available Qty *</label>
-                        <input type="number" id="inv-qty" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Min Stock Level *</label>
-                        <input type="number" id="inv-min" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm">
-                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Available Qty *</label><input type="number" id="inv-qty" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Min Stock Level *</label><input type="number" id="inv-min" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-sm"></div>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeInventoryModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm">Cancel</button>
@@ -535,12 +419,12 @@
         </div>
     </div>
 
-    <!-- Modal: Full Photo Viewer -->
+    <!-- Modal: Photo Viewer -->
     <div id="photo-viewer-modal" onclick="closePhotoViewer()" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4 cursor-zoom-out">
         <img id="photo-viewer-img" src="" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
     </div>
 
-    <!-- Modal: Reset Demo Data Confirmation -->
+    <!-- Modal: Reset Demo -->
     <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl overflow-hidden fade-in">
             <div class="p-5">
@@ -556,11 +440,13 @@
 
     <!-- Application Logic -->
     <script>
-        // Storage Keys
+        const API_URL = "https://script.google.com/a/macros/veolia.com/s/AKfycbwKNPN1QA71R1obqB276AxQx1wRgWFrFV1EUlj6S17Bke3tOc_WESKeKphYT9uj1eumpw/exec";
+        const params = new URLSearchParams(window.location.search);
+        const SITE_CODE = (params.get("site") || "LCC").toUpperCase();
+
         const STORAGE_KEY_INV = 'spareflow_inventory_v1';
         const STORAGE_KEY_REQ = 'spareflow_requests_v1';
 
-        // Realistic Pre-populated Industrial / Water Treatment O&M Inventory
         const DEFAULT_INVENTORY = [
             { id: 'p1', name: 'Mechanical Seal 32mm (SiC/SiC)', sku: 'MS-101', category: 'Seals & O-Rings', qty: 6, minStock: 3 },
             { id: 'p2', name: 'Solenoid Valve 24V DC (1/2" Brass)', sku: 'SV-204', category: 'Valves', qty: 4, minStock: 2 },
@@ -575,21 +461,148 @@
         // Global State
         let inventory = [];
         let requests = [];
+        let logs = [];
         let selectedPartId = null;
         let currentReqQty = 1;
         let uploadedPhotoDataUrl = null;
+        let uploadedPhotoFile = null;
         let pendingRejectId = null;
+        let isLiveMode = Boolean(API_URL);
 
-        // Initialize App
-        function initApp() {
-            loadData();
+        // Normalize Google Sheet row shapes into UI shapes
+        function normalizePart(row) {
+            return {
+                id: String(row.id ?? row.part_id ?? row.sku ?? '').trim(),
+                name: String(row.name ?? row.part_name ?? '').trim(),
+                sku: String(row.sku ?? row.part_id ?? '').trim(),
+                category: String(row.category ?? row.part_type ?? 'General').trim() || 'General',
+                qty: Number(row.qty ?? row.qty_avail ?? row.available_qty ?? 0),
+                minStock: Number(row.minStock ?? row.min_stock ?? 0)
+            };
+        }
+
+        function normalizeRequest(row) {
+            return {
+                id: String(row.id ?? row.req_id ?? '').trim(),
+                partId: String(row.partId ?? row.part_id ?? '').trim(),
+                partName: String(row.partName ?? row.part_name ?? '').trim(),
+                partSku: String(row.partSku ?? row.part_id ?? '').trim(),
+                category: String(row.category ?? row.part_type ?? 'General').trim(),
+                reqQty: Number(row.reqQty ?? row.qty_req ?? 1),
+                availAtReq: Number(row.availAtReq ?? row.qty_avail ?? 0),
+                requester: String(row.requester ?? row.requested_by ?? 'Site User').trim(),
+                reason: String(row.reason ?? '').trim(),
+                photo: row.photo || row.photo_url || null,
+                status: String(row.status ?? 'PENDING').toUpperCase(),
+                comments: String(row.comments ?? '').trim(),
+                createdAt: row.createdAt ?? row.timestamp ?? new Date().toISOString()
+            };
+        }
+
+        // Image compression helpers for mobile uploads
+        function compressImage(file, maxWidth = 1280, quality = 0.75) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        canvas.toBlob(
+                            (blob) => (blob ? resolve(blob) : reject(new Error('Compression failed'))),
+                            'image/jpeg',
+                            quality
+                        );
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const result = String(reader.result || '');
+                    resolve(result.includes(',') ? result.split(',')[1] : result);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // Live API wrappers
+        async function loadSiteData() {
+            const res = await fetch(`${API_URL}?site=${encodeURIComponent(SITE_CODE)}`);
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || 'Failed to load site data');
+            return data;
+        }
+
+        async function postToApi(payload) {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ site: SITE_CODE, ...payload })
+            });
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || 'API request failed');
+            return data;
+        }
+
+        async function syncFromBackend() {
+            const payload = await loadSiteData();
+            if (payload.label) {
+                document.getElementById('site-label').textContent = payload.label;
+            }
+            inventory = Array.isArray(payload.inventory) ? payload.inventory.map(normalizePart) : [];
+            requests = Array.isArray(payload.requests) ? payload.requests.map(normalizeRequest) : [];
+            logs = Array.isArray(payload.logs) ? payload.logs : [];
             populateCategoryFilters();
             renderRequestPartList();
             renderApprovalsQueue();
             renderInventoryTable();
             renderHistoryLogs();
             updatePendingBadges();
+        }
+
+        async function initApp() {
             switchTab('request');
+            lucide.createIcons();
+
+            const resetBtn = document.getElementById('reset-demo-btn');
+            if (resetBtn && isLiveMode) {
+                resetBtn.classList.add('hidden');
+            }
+
+            if (isLiveMode) {
+                try {
+                    await syncFromBackend();
+                } catch (err) {
+                    console.error('Failed to load site data:', err);
+                    showToast('Could not sync with Google Sheets. Showing local fallback.', 'error');
+                    loadData();
+                }
+            } else {
+                loadData();
+            }
+
+            populateCategoryFilters();
+            renderRequestPartList();
+            renderApprovalsQueue();
+            renderInventoryTable();
+            renderHistoryLogs();
+            updatePendingBadges();
             lucide.createIcons();
         }
 
@@ -607,12 +620,13 @@
         }
 
         function saveData() {
-            localStorage.setItem(STORAGE_KEY_INV, JSON.stringify(inventory));
-            localStorage.setItem(STORAGE_KEY_REQ, JSON.stringify(requests));
+            if (!isLiveMode) {
+                localStorage.setItem(STORAGE_KEY_INV, JSON.stringify(inventory));
+                localStorage.setItem(STORAGE_KEY_REQ, JSON.stringify(requests));
+            }
             updatePendingBadges();
         }
 
-        // Toast Notification Helper
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const colors = {
@@ -632,12 +646,10 @@
             }, 3200);
         }
 
-        // Navigation Switching
         function switchTab(tabName) {
             document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${tabName}`).classList.remove('hidden');
 
-            // Desktop active state
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-slate-800', 'text-white');
                 btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/60');
@@ -648,7 +660,6 @@
                 activeDesk.classList.add('bg-slate-800', 'text-white');
             }
 
-            // Mobile active state
             document.querySelectorAll('.mob-nav-btn').forEach(btn => {
                 btn.classList.remove('text-slate-900', 'bg-slate-100');
                 btn.classList.add('text-slate-500');
@@ -659,7 +670,6 @@
                 activeMob.classList.add('text-slate-900', 'bg-slate-100');
             }
 
-            // Re-render relevant view
             if (tabName === 'request') renderRequestPartList();
             if (tabName === 'approvals') renderApprovalsQueue();
             if (tabName === 'inventory') renderInventoryTable();
@@ -672,20 +682,16 @@
             const deskBadge = document.getElementById('badge-desk-approvals');
             const mobBadge = document.getElementById('badge-mob-approvals');
             if (count > 0) {
-                deskBadge.textContent = count;
-                deskBadge.classList.remove('hidden');
-                mobBadge.textContent = count;
-                mobBadge.classList.remove('hidden');
+                deskBadge.textContent = count; deskBadge.classList.remove('hidden');
+                mobBadge.textContent = count; mobBadge.classList.remove('hidden');
             } else {
-                deskBadge.classList.add('hidden');
-                mobBadge.classList.add('hidden');
+                deskBadge.classList.add('hidden'); mobBadge.classList.add('hidden');
             }
         }
 
         function populateCategoryFilters() {
             const categories = [...new Set(inventory.map(p => p.category))].sort();
-            const selects = [document.getElementById('req-category'), document.getElementById('inv-category')];
-            selects.forEach(sel => {
+            [document.getElementById('req-category'), document.getElementById('inv-category')].forEach(sel => {
                 const current = sel.value || 'ALL';
                 sel.innerHTML = '<option value="ALL">All Categories</option>' +
                     categories.map(c => `<option value="${c}">${c}</option>`).join('');
@@ -693,20 +699,12 @@
             });
         }
 
-        // ==========================================
-        // TAB 1: REQUEST WIZARD LOGIC
-        // ==========================================
         function setWizardStepVisual(step) {
-            const dots = [1, 2, 3];
-            dots.forEach(d => {
+            [1, 2, 3].forEach(d => {
                 const dotEl = document.getElementById(`step-dot-${d}`);
-                if (d < step) {
-                    dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-500 text-white transition-colors';
-                } else if (d === step) {
-                    dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-900 text-white transition-colors';
-                } else {
-                    dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-500 transition-colors';
-                }
+                if (d < step) dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-500 text-white transition-colors';
+                else if (d === step) dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-900 text-white transition-colors';
+                else dotEl.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-500 transition-colors';
             });
             document.getElementById('step-line-1').className = `h-0.5 flex-1 -mt-5 ${step > 1 ? 'bg-emerald-500' : 'bg-slate-200'}`;
             document.getElementById('step-line-2').className = `h-0.5 flex-1 -mt-5 ${step > 2 ? 'bg-emerald-500' : 'bg-slate-200'}`;
@@ -738,9 +736,7 @@
                                 <h4 class="font-semibold text-sm text-slate-900 leading-snug">${p.name}</h4>
                                 <p class="text-xs text-slate-500 mt-0.5">${p.sku} &bull; ${p.category}</p>
                             </div>
-                            <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-bold border ${stockColor}">
-                                ${p.qty} left
-                            </span>
+                            <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-bold border ${stockColor}">${p.qty} left</span>
                         </div>
                     </div>
                 `;
@@ -751,7 +747,6 @@
             selectedPartId = partId;
             const part = inventory.find(p => p.id === partId);
             if (!part) return;
-
             document.getElementById('selected-part-name').textContent = part.name;
             document.getElementById('selected-part-meta').textContent = `SKU: ${part.sku} | Type: ${part.category} | Available: ${part.qty}`;
             document.getElementById('req-qty-section').classList.remove('hidden');
@@ -761,19 +756,16 @@
         function checkAvailability() {
             const part = inventory.find(p => p.id === selectedPartId);
             if (!part) return;
-
             const qtyInput = parseInt(document.getElementById('req-qty-input').value, 10);
             if (isNaN(qtyInput) || qtyInput < 1) {
                 showToast('Please enter a valid requested quantity.', 'error');
                 return;
             }
             currentReqQty = qtyInput;
-
             document.getElementById('wizard-step-1').classList.add('hidden');
             setWizardStepVisual(2);
 
             if (currentReqQty > part.qty) {
-                // NOT AVAILABLE path
                 document.getElementById('oos-date').textContent = new Date().toLocaleString();
                 document.getElementById('oos-part-name').textContent = part.name;
                 document.getElementById('oos-part-sku').textContent = part.sku;
@@ -781,7 +773,6 @@
                 document.getElementById('oos-req-qty').textContent = `${currentReqQty} units`;
                 document.getElementById('wizard-step-not-available').classList.remove('hidden');
             } else {
-                // AVAILABLE -> Proceed to Engineer Approval Step
                 setWizardStepVisual(3);
                 document.getElementById('appr-part-name').textContent = part.name;
                 document.getElementById('appr-part-sku').textContent = `${part.sku} (${part.category})`;
@@ -796,11 +787,11 @@
             selectedPartId = null;
             currentReqQty = 1;
             uploadedPhotoDataUrl = null;
+            uploadedPhotoFile = null;
             document.getElementById('req-qty-input').value = 1;
             document.getElementById('req-qty-section').classList.add('hidden');
             document.getElementById('approval-request-form').reset();
             clearSitePhoto();
-
             document.getElementById('wizard-step-1').classList.remove('hidden');
             document.getElementById('wizard-step-not-available').classList.add('hidden');
             document.getElementById('wizard-step-approval').classList.add('hidden');
@@ -815,14 +806,8 @@
             printArea.innerHTML = `
                 <div style="font-family: Inter, sans-serif; border: 2px solid #0f172a; padding: 24px; border-radius: 12px;">
                     <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:12px; margin-bottom:16px;">
-                        <div>
-                            <h1 style="margin:0; font-size:20px; font-weight:800;">OUT OF STOCK / PURCHASE PROMPT</h1>
-                            <p style="margin:4px 0 0; font-size:12px; color:#475569;">SpareFlow O&M Spare Parts Management</p>
-                        </div>
-                        <div style="text-align:right; font-size:12px;">
-                            <strong>Date:</strong> ${new Date().toLocaleString()}<br>
-                            <strong>Status:</strong> <span style="color:#dc2626; font-weight:700;">NOT AVAILABLE</span>
-                        </div>
+                        <div><h1 style="margin:0; font-size:20px; font-weight:800;">OUT OF STOCK / PURCHASE PROMPT</h1><p style="margin:4px 0 0; font-size:12px; color:#475569;">SpareFlow O&M Spare Parts Management</p></div>
+                        <div style="text-align:right; font-size:12px;"><strong>Date:</strong> ${new Date().toLocaleString()}<br><strong>Status:</strong> <span style="color:#dc2626; font-weight:700;">NOT AVAILABLE</span></div>
                     </div>
                     <table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom:24px;">
                         <tr><td style="padding:8px; border:1px solid #cbd5e1; font-weight:600; width:35%;">Spare Part Name</td><td style="padding:8px; border:1px solid #cbd5e1;">${part.name}</td></tr>
@@ -830,9 +815,7 @@
                         <tr><td style="padding:8px; border:1px solid #cbd5e1; font-weight:600;">Category</td><td style="padding:8px; border:1px solid #cbd5e1;">${part.category}</td></tr>
                         <tr><td style="padding:8px; border:1px solid #cbd5e1; font-weight:600;">Current Stock Available</td><td style="padding:8px; border:1px solid #cbd5e1; color:#dc2626; font-weight:700;">${part.qty}</td></tr>
                         <tr><td style="padding:8px; border:1px solid #cbd5e1; font-weight:600;">Requested Quantity</td><td style="padding:8px; border:1px solid #cbd5e1; font-weight:700;">${currentReqQty}</td></tr>
-                        <tr><td style="padding:8px; border:1px solid #cbd5e1; font-weight:600;">Suggested Order Qty</td><td style="padding:8px; border:1px solid #cbd5e1;">${Math.max(currentReqQty - part.qty, part.minStock)} (min)</td></tr>
                     </table>
-                    <p style="font-size:12px; color:#64748b; margin-top:40px;">Authorized Signature: ___________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: ______________</p>
                 </div>
             `;
             printArea.classList.remove('hidden');
@@ -864,10 +847,10 @@
             switchTab('history');
         }
 
-        // Photo Upload & Preview
         function previewSitePhoto(event) {
             const file = event.target.files[0];
             if (!file) return;
+            uploadedPhotoFile = file;
             const reader = new FileReader();
             reader.onload = function(e) {
                 uploadedPhotoDataUrl = e.target.result;
@@ -880,12 +863,13 @@
 
         function clearSitePhoto() {
             uploadedPhotoDataUrl = null;
+            uploadedPhotoFile = null;
             document.getElementById('req-photo').value = '';
             document.getElementById('photo-preview-wrapper').classList.add('hidden');
             document.getElementById('photo-preview-img').src = '';
         }
 
-        function submitForApproval(e) {
+        async function submitForApproval(e) {
             e.preventDefault();
             if (!uploadedPhotoDataUrl) {
                 document.getElementById('photo-error').classList.remove('hidden');
@@ -894,7 +878,51 @@
             const part = inventory.find(p => p.id === selectedPartId);
             if (!part) return;
 
-            const newRequest = {
+            const requester = document.getElementById('req-user-name').value.trim();
+            const reason = document.getElementById('req-reason').value.trim();
+            const submitBtn = document.getElementById('submit-approval-btn');
+
+            if (isLiveMode) {
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Submitting...';
+
+                    let photoBase64 = '';
+                    let photoMime = 'image/jpeg';
+                    if (uploadedPhotoFile) {
+                        const compressed = await compressImage(uploadedPhotoFile, 1280, 0.75);
+                        photoBase64 = await blobToBase64(compressed);
+                        photoMime = compressed.type || 'image/jpeg';
+                    }
+
+                    await postToApi({
+                        action: 'create_request',
+                        part_id: part.id,
+                        part_name: part.name,
+                        part_type: part.category,
+                        qty_req: currentReqQty,
+                        reason,
+                        photoBase64,
+                        photoMime,
+                        requested_by: requester
+                    });
+
+                    await syncFromBackend();
+                    showToast('Submitted to Google Sheets & Approval Queue!', 'success');
+                    resetWizard();
+                    switchTab('approvals');
+                } catch (err) {
+                    console.error('Submit failed:', err);
+                    showToast('Submit failed: ' + err.message, 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> Submit for Engineer Approval`;
+                    lucide.createIcons();
+                }
+                return;
+            }
+
+            requests.unshift({
                 id: 'REQ-' + Date.now().toString().slice(-5),
                 partId: part.id,
                 partName: part.name,
@@ -902,24 +930,19 @@
                 category: part.category,
                 reqQty: currentReqQty,
                 availAtReq: part.qty,
-                requester: document.getElementById('req-user-name').value.trim(),
-                reason: document.getElementById('req-reason').value.trim(),
+                requester,
+                reason,
                 photo: uploadedPhotoDataUrl,
                 status: 'PENDING',
                 comments: '',
                 createdAt: new Date().toISOString()
-            };
-
-            requests.unshift(newRequest);
+            });
             saveData();
             showToast('Submitted to Engineer Approval Queue!', 'success');
             resetWizard();
             switchTab('approvals');
         }
 
-        // ==========================================
-        // TAB 2: ENGINEER APPROVALS
-        // ==========================================
         function renderApprovalsQueue() {
             const pending = requests.filter(r => r.status === 'PENDING');
             const container = document.getElementById('approvals-list');
@@ -983,19 +1006,31 @@
             lucide.createIcons();
         }
 
-        function approveRequest(reqId) {
+        async function approveRequest(reqId) {
             const req = requests.find(r => r.id === reqId);
             if (!req) return;
+
+            if (isLiveMode) {
+                try {
+                    await postToApi({
+                        action: 'decide_request',
+                        req_id: reqId,
+                        decision: 'APPROVED',
+                        comment: 'Approved via SpareFlow',
+                        actor: 'Engineer'
+                    });
+                    await syncFromBackend();
+                    showToast('Approved! Google Sheet inventory updated.', 'success');
+                } catch (err) {
+                    console.error('Approve failed:', err);
+                    showToast('Approve failed: ' + err.message, 'error');
+                }
+                return;
+            }
+
             const part = inventory.find(p => p.id === req.partId);
-            if (!part) {
-                showToast('Part no longer exists in inventory.', 'error');
-                return;
-            }
-            if (part.qty < req.reqQty) {
-                showToast(`Insufficient stock! Only ${part.qty} left in inventory.`, 'error');
-                return;
-            }
-            // Deduct from inventory ("Update on Database")
+            if (!part) return showToast('Part no longer exists in inventory.', 'error');
+            if (part.qty < req.reqQty) return showToast(`Insufficient stock! Only ${part.qty} left.`, 'error');
             part.qty -= req.reqQty;
             req.status = 'APPROVED';
             req.resolvedAt = new Date().toISOString();
@@ -1016,12 +1051,32 @@
             document.getElementById('reject-modal').classList.add('hidden');
         }
 
-        function confirmReject() {
+        async function confirmReject() {
             const comment = document.getElementById('reject-comment-input').value.trim();
             if (!comment) {
                 document.getElementById('reject-error').classList.remove('hidden');
                 return;
             }
+
+            if (isLiveMode) {
+                try {
+                    await postToApi({
+                        action: 'decide_request',
+                        req_id: pendingRejectId,
+                        decision: 'REJECTED',
+                        comment,
+                        actor: 'Engineer'
+                    });
+                    await syncFromBackend();
+                    showToast('Request rejected & logged in Google Sheets.', 'warning');
+                } catch (err) {
+                    console.error('Reject failed:', err);
+                    showToast('Reject failed: ' + err.message, 'error');
+                }
+                closeRejectModal();
+                return;
+            }
+
             const req = requests.find(r => r.id === pendingRejectId);
             if (req) {
                 req.status = 'REJECTED';
@@ -1034,9 +1089,6 @@
             renderApprovalsQueue();
         }
 
-        // ==========================================
-        // TAB 3: INVENTORY TABLE
-        // ==========================================
         function renderInventoryTable() {
             const query = document.getElementById('inv-search').value.toLowerCase();
             const cat = document.getElementById('inv-category').value;
@@ -1050,11 +1102,8 @@
 
             tbody.innerHTML = filtered.map(p => {
                 let badge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">In Stock</span>`;
-                if (p.qty === 0) {
-                    badge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">Out of Stock</span>`;
-                } else if (p.qty <= p.minStock) {
-                    badge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Low Stock</span>`;
-                }
+                if (p.qty === 0) badge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">Out of Stock</span>`;
+                else if (p.qty <= p.minStock) badge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Low Stock</span>`;
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${p.name}</td>
@@ -1111,10 +1160,10 @@
             if (editId) {
                 const idx = inventory.findIndex(p => p.id === editId);
                 if (idx !== -1) inventory[idx] = { ...inventory[idx], ...partData };
-                showToast('Spare part updated.', 'success');
+                showToast('Spare part updated (local view).', 'success');
             } else {
                 inventory.push({ id: 'p' + Date.now(), ...partData });
-                showToast('New spare part added!', 'success');
+                showToast('New spare part added (local view)!', 'success');
             }
             saveData();
             populateCategoryFilters();
@@ -1122,21 +1171,17 @@
             closeInventoryModal();
         }
 
-        // ==========================================
-        // TAB 4: HISTORY & LOGS
-        // ==========================================
         function renderHistoryLogs() {
             const filter = document.getElementById('history-filter').value;
             const container = document.getElementById('history-list');
+            const filtered = requests.filter(r => r.status !== 'PENDING' && (filter === 'ALL' || r.status === filter));
 
-            const logs = requests.filter(r => r.status !== 'PENDING' && (filter === 'ALL' || r.status === filter));
-
-            if (logs.length === 0) {
+            if (filtered.length === 0) {
                 container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No history logs found yet.</div>`;
                 return;
             }
 
-            container.innerHTML = logs.map(r => {
+            container.innerHTML = filtered.map(r => {
                 let statusPill = '';
                 if (r.status === 'APPROVED') statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Approved & Updated</span>`;
                 if (r.status === 'REJECTED') statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800">Rejected</span>`;
@@ -1188,7 +1233,6 @@
             printArea.classList.add('hidden');
         }
 
-        // Photo Viewer Modal
         function openPhotoViewer(src) {
             document.getElementById('photo-viewer-img').src = src;
             document.getElementById('photo-viewer-modal').classList.remove('hidden');
@@ -1197,7 +1241,6 @@
             document.getElementById('photo-viewer-modal').classList.add('hidden');
         }
 
-        // Reset Demo Modal
         function openResetModal() {
             document.getElementById('reset-modal').classList.remove('hidden');
         }
@@ -1211,45 +1254,7 @@
             initApp();
             showToast('Demo data has been reset.', 'info');
         }
-	const API_URL = "https://script.google.com/a/macros/veolia.com/s/AKfycbwKNPN1QA71R1obqB276AxQx1wRgWFrFV1EUlj6S17Bke3tOc_WESKeKphYT9uj1eumpw/exec";
-	const params = new URLSearchParams(window.location.search);
-	const SITE_CODE = (params.get("site") || "LCC").toUpperCase();
 
-	async function loadSiteData() {
-  	const res = await fetch(`${API_URL}?site=${encodeURIComponent(SITE_CODE)}`);
-  	const data = await res.json();
-  	if (!data.ok) throw new Error(data.error);
-  	return data;
-	}
-
-	async function submitSpareRequest({ part, qty, reason, photoFile, requestedBy }) {
-  	let photoBase64 = "";
-  	let photoMime = "";
-
-  	if (photoFile) {
-    	const compressedBlob = await compressImage(photoFile, 1280, 0.75); // phone photo size kam
-    	photoBase64 = await blobToBase64(compressedBlob);
-    	photoMime = compressedBlob.type || "image/jpeg";
-  	}
-
-  	const res = await fetch(API_URL, {
-    	method: "POST",
-    	headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight issues
-    	body: JSON.stringify({
-      	action: "create_request",
-      	site: SITE_CODE,
-      	part_id: part.part_id,
-      	part_name: part.part_name,
-      	part_type: part.part_type,
-      	qty_req: qty,
-      	reason,
-      	photoBase64,
-      	photoMime,
-      	requested_by: requestedBy
-    	})
-  });
-  return res.json();
-}
         window.onload = initApp;
     </script>
 </body>
